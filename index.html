@@ -1,0 +1,808 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EzoFizyka – Ikonografika</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --void:#04060f;--deep:#090e20;--nebula:#0e1538;
+  --gold:#c9a84c;--gold2:#f0d080;--gold3:#8a6820;
+  --violet:#6a30aa;--violet2:#9a50ee;--violet3:#c080ff;
+  --cyan:#00d0e8;--cyan2:#60e8f8;
+  --rose:#e04878;--orange:#f07830;
+  --green:#50c880;
+  --white:#eceef8;--dim:#6878a8;--dimmer:#3a4268;
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--void);
+  color:var(--white);
+  font-family:'Cormorant Garamond',serif;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+ 
+/* ─── STARFIELD ─── */
+#bg{position:fixed;inset:0;z-index:0;pointer-events:none}
+ 
+/* ─── CONTENT ─── */
+#page{position:relative;z-index:10;width:100%;max-width:1100px;margin:0 auto;padding:40px 20px 80px}
+ 
+/* ─── MASTHEAD ─── */
+.masthead{
+  text-align:center;padding:50px 20px 30px;
+  border-bottom:1px solid rgba(201,168,76,.15);
+  margin-bottom:0;
+  position:relative;
+}
+.masthead::after{
+  content:'';position:absolute;bottom:-1px;left:50%;transform:translateX(-50%);
+  width:200px;height:1px;background:var(--gold);
+}
+.mast-eyebrow{
+  font-family:'Rajdhani',sans-serif;font-size:11px;
+  letter-spacing:5px;text-transform:uppercase;
+  color:var(--cyan);margin-bottom:12px;opacity:.8;
+}
+.mast-title{
+  font-family:'Cinzel Decorative',serif;
+  font-size:clamp(22px,4vw,46px);font-weight:900;
+  background:linear-gradient(135deg,var(--gold2) 0%,var(--gold) 45%,var(--gold3) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  line-height:1.2;margin-bottom:14px;
+}
+.mast-sub{
+  font-size:clamp(13px,1.5vw,18px);font-style:italic;
+  color:var(--dim);max-width:650px;margin:0 auto;line-height:1.7;
+}
+ 
+/* ─── CENTRAL MANDALA SECTION ─── */
+.mandala-wrap{
+  display:flex;justify-content:center;align-items:center;
+  padding:30px 0;position:relative;
+}
+#mandala-svg{
+  width:min(520px,90vw);height:min(520px,90vw);
+  display:block;
+  filter:drop-shadow(0 0 40px rgba(201,168,76,.18));
+}
+ 
+/* ─── SECTION TITLES ─── */
+.sec-label{
+  font-family:'Rajdhani',sans-serif;font-size:10px;
+  letter-spacing:4px;text-transform:uppercase;
+  color:var(--gold);opacity:.7;margin-bottom:8px;
+  text-align:center;
+}
+.sec-title{
+  font-family:'Cinzel',serif;font-size:clamp(16px,2.5vw,26px);
+  font-weight:600;text-align:center;color:var(--gold2);
+  margin-bottom:28px;
+}
+ 
+/* ─── FORCES ROW ─── */
+.forces-section{padding:10px 0 40px}
+.forces-row{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:14px;
+}
+@media(max-width:700px){.forces-row{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:380px){.forces-row{grid-template-columns:1fr}}
+ 
+.force-tile{
+  border-radius:14px;padding:20px 16px;
+  border:1px solid var(--ft-color);
+  background:linear-gradient(160deg,rgba(255,255,255,.04) 0%,transparent 100%);
+  position:relative;overflow:hidden;
+  transition:transform .3s,box-shadow .3s;
+}
+.force-tile:hover{
+  transform:translateY(-4px);
+  box-shadow:0 12px 40px rgba(0,0,0,.5), 0 0 20px var(--ft-glow);
+}
+.force-tile::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,transparent,var(--ft-color),transparent);
+}
+.force-tile::after{
+  content:'';position:absolute;bottom:0;right:0;
+  width:80px;height:80px;border-radius:50%;
+  background:radial-gradient(circle,var(--ft-glow) 0%,transparent 70%);
+  opacity:.25;pointer-events:none;
+}
+.ft-icon{font-size:30px;margin-bottom:10px;display:block}
+.ft-name{
+  font-family:'Cinzel',serif;font-size:12px;font-weight:600;
+  letter-spacing:1px;color:var(--ft-color);
+  margin-bottom:12px;text-transform:uppercase;
+}
+.ft-row{margin-bottom:7px}
+.ft-tag{
+  font-family:'Rajdhani',sans-serif;font-size:9px;
+  letter-spacing:2px;text-transform:uppercase;
+  color:var(--dimmer);margin-bottom:2px;
+}
+.ft-val{font-size:13px;line-height:1.4;color:var(--white)}
+.ft-collapse{
+  margin-top:12px;padding-top:10px;
+  border-top:1px solid rgba(255,255,255,.07);
+  font-family:'Rajdhani',sans-serif;font-size:10px;
+  letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--ft-color);opacity:.8;
+}
+ 
+/* ─── COLLAPSE FLOW ─── */
+.collapse-section{padding:10px 0 40px}
+.collapse-flow{
+  display:grid;grid-template-columns:1fr 30px 1fr 30px 1fr 30px 1fr;
+  align-items:center;gap:0;
+  max-width:900px;margin:0 auto;
+}
+@media(max-width:700px){
+  .collapse-flow{grid-template-columns:1fr;gap:8px}
+  .cf-arrow{transform:rotate(90deg)}
+}
+.cf-box{
+  border-radius:10px;padding:16px 12px;text-align:center;
+  border:1px solid var(--cf-color);
+  background:linear-gradient(160deg,rgba(255,255,255,.04),transparent);
+  position:relative;overflow:hidden;
+}
+.cf-box::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 0%,var(--cf-glow) 0%,transparent 60%);
+  opacity:.1;pointer-events:none;
+}
+.cf-num{
+  font-family:'Cinzel Decorative',serif;font-size:22px;
+  color:var(--cf-color);margin-bottom:6px;line-height:1;
+}
+.cf-type{
+  font-family:'Rajdhani',sans-serif;font-size:9px;
+  letter-spacing:2px;text-transform:uppercase;
+  color:var(--cf-color);opacity:.8;margin-bottom:6px;
+}
+.cf-name{font-size:14px;font-weight:600;line-height:1.3;margin-bottom:6px}
+.cf-desc{font-size:11px;font-style:italic;color:var(--dim);line-height:1.5}
+.cf-arrow{
+  text-align:center;color:var(--gold);font-size:16px;opacity:.5;
+}
+ 
+/* ─── LEVELS BRIDGE ─── */
+.levels-section{padding:10px 0 40px}
+.levels-bridge{
+  display:grid;grid-template-columns:1fr 120px 1fr;
+  gap:0;align-items:center;
+  max-width:900px;margin:0 auto;
+}
+@media(max-width:600px){
+  .levels-bridge{grid-template-columns:1fr;gap:16px}
+  .bridge-center{order:2}
+  .level-spiritual{order:1}
+  .level-physical{order:3}
+}
+.level-col-block{border-radius:14px;padding:24px 20px;height:100%}
+.level-spiritual{
+  background:linear-gradient(160deg,rgba(106,48,170,.2) 0%,rgba(0,0,0,0) 100%);
+  border:1px solid rgba(154,80,238,.35);
+}
+.level-physical{
+  background:linear-gradient(160deg,rgba(0,208,232,.1) 0%,rgba(0,0,0,0) 100%);
+  border:1px solid rgba(0,208,232,.3);
+}
+.lev-head{
+  font-family:'Rajdhani',sans-serif;font-size:10px;
+  letter-spacing:3px;text-transform:uppercase;
+  margin-bottom:14px;
+}
+.lev-head.sp{color:var(--violet3)}
+.lev-head.ph{color:var(--cyan)}
+.lev-item{
+  padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05);
+  display:flex;gap:10px;align-items:flex-start;
+}
+.lev-item:last-child{border-bottom:none}
+.lev-dot{
+  width:6px;height:6px;border-radius:50%;flex-shrink:0;margin-top:6px;
+}
+.lev-dot.sp{background:var(--violet2)}
+.lev-dot.ph{background:var(--cyan)}
+.lev-text{font-size:12px;line-height:1.5}
+.lev-dim{
+  font-family:'Rajdhani',sans-serif;font-size:9px;
+  letter-spacing:1px;text-transform:uppercase;
+  opacity:.5;
+}
+ 
+.bridge-center{
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  padding:10px;
+}
+.bridge-portal{
+  width:80px;height:80px;border-radius:50%;
+  background:radial-gradient(circle,rgba(201,168,76,.5) 0%,rgba(201,168,76,.1) 50%,transparent 70%);
+  border:2px solid var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  font-size:28px;
+  box-shadow:0 0 30px rgba(201,168,76,.3),inset 0 0 20px rgba(201,168,76,.1);
+  animation:portalPulse 3s ease-in-out infinite;
+}
+@keyframes portalPulse{
+  0%,100%{box-shadow:0 0 20px rgba(201,168,76,.3),inset 0 0 10px rgba(201,168,76,.1)}
+  50%{box-shadow:0 0 50px rgba(201,168,76,.5),inset 0 0 30px rgba(201,168,76,.2)}
+}
+.bridge-lbl{
+  font-family:'Rajdhani',sans-serif;font-size:9px;
+  letter-spacing:2px;text-transform:uppercase;
+  color:var(--gold);text-align:center;opacity:.7;
+}
+.bridge-arrows{
+  display:flex;flex-direction:column;gap:2px;align-items:center;
+  color:var(--gold);opacity:.4;font-size:14px;
+}
+ 
+/* ─── DIMENSIONS ─── */
+.dims-section{padding:10px 0 40px}
+.dims-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:14px;max-width:900px;margin:0 auto;
+}
+@media(max-width:700px){.dims-grid{grid-template-columns:repeat(2,1fr)}}
+.dim-tile{
+  border-radius:12px;padding:20px 14px;text-align:center;
+  border:1px solid var(--dc);
+  background:rgba(0,0,0,.3);
+  position:relative;overflow:hidden;
+}
+.dim-tile::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 0%,var(--dc) 0%,transparent 55%);
+  opacity:.08;pointer-events:none;
+}
+.dim-tile::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--dc),transparent);
+  opacity:.4;
+}
+.dim-num{
+  font-family:'Cinzel Decorative',serif;font-size:36px;font-weight:900;
+  color:var(--dc);line-height:1;margin-bottom:4px;
+}
+.dim-d{
+  font-family:'Rajdhani',sans-serif;font-size:10px;
+  letter-spacing:2px;color:var(--dc);opacity:.6;margin-bottom:10px;
+}
+.dim-name{
+  font-family:'Cinzel',serif;font-size:12px;
+  color:var(--white);margin-bottom:10px;font-weight:600;
+}
+.dim-items{list-style:none}
+.dim-items li{
+  font-size:11px;color:var(--dim);
+  padding:4px 0;border-bottom:1px solid rgba(255,255,255,.04);
+  line-height:1.4;
+}
+.dim-items li:last-child{border-bottom:none}
+.dim-collapse{
+  margin-top:10px;padding:7px 10px;
+  border-radius:6px;background:rgba(255,255,255,.04);
+  font-family:'Rajdhani',sans-serif;font-size:10px;
+  letter-spacing:1px;text-transform:uppercase;
+  color:var(--dc);
+}
+ 
+/* ─── SYNTHESIS TABLE ─── */
+.synth-section{padding:10px 0 40px}
+.synth-wrap{
+  overflow-x:auto;max-width:900px;margin:0 auto;
+  border-radius:14px;
+  border:1px solid rgba(201,168,76,.15);
+}
+.synth-table{
+  width:100%;border-collapse:collapse;font-size:13px;
+  min-width:600px;
+}
+.synth-table thead tr{
+  background:linear-gradient(90deg,rgba(201,168,76,.08),rgba(201,168,76,.03));
+  border-bottom:1px solid rgba(201,168,76,.25);
+}
+.synth-table th{
+  font-family:'Rajdhani',sans-serif;font-size:10px;
+  letter-spacing:2.5px;text-transform:uppercase;
+  color:var(--gold);padding:14px 14px;text-align:left;
+  font-weight:600;
+}
+.synth-table td{
+  padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.04);
+  vertical-align:middle;line-height:1.5;
+}
+.synth-table tbody tr:last-child td{border-bottom:none}
+.synth-table tbody tr:hover td{background:rgba(255,255,255,.02)}
+.chip2{
+  display:inline-block;padding:3px 10px;border-radius:20px;
+  font-family:'Rajdhani',sans-serif;font-size:11px;font-weight:600;
+  letter-spacing:1px;border:1px solid currentColor;
+}
+.dot-dim{
+  display:inline-block;width:8px;height:8px;border-radius:50%;
+  vertical-align:middle;margin-right:4px;
+}
+ 
+/* ─── FOOTER ─── */
+.footer{
+  text-align:center;padding:30px 20px;
+  border-top:1px solid rgba(201,168,76,.1);
+  margin-top:20px;
+}
+.footer-quote{
+  font-size:clamp(15px,2vw,20px);font-style:italic;
+  line-height:1.8;color:var(--dim);
+  max-width:600px;margin:0 auto 16px;
+}
+.footer-quote em{color:var(--gold2)}
+.footer-sig{
+  font-family:'Rajdhani',sans-serif;font-size:11px;
+  letter-spacing:3px;text-transform:uppercase;color:var(--gold);opacity:.5;
+}
+ 
+/* ─── SCROLL REVEAL ─── */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+ 
+/* ─── DIVIDER ─── */
+.divider{
+  width:60px;height:1px;background:var(--gold);
+  margin:20px auto;opacity:.3;
+}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<div id="page">
+ 
+  <!-- MASTHEAD -->
+  <header class="masthead reveal">
+    <div class="mast-eyebrow">EzoFizyka · Duchowość Kwantowa XXI wieku</div>
+    <h1 class="mast-title">Kwantowe Przyczyny<br>Rzeczywistości</h1>
+    <div class="divider"></div>
+    <p class="mast-sub">Jak siły elementarne, przyczyny sprawcze, nośniki i substraty kształtują<br>kolapsy kwantowe oraz interakcje między Poziomem Duchowym a Mierzalnym</p>
+  </header>
+ 
+  <!-- CENTRAL MANDALA -->
+  <div class="mandala-wrap reveal">
+    <svg id="mandala-svg" viewBox="0 0 520 520" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="coreGrad" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#c9a84c" stop-opacity=".6"/>
+          <stop offset="40%" stop-color="#6a30aa" stop-opacity=".2"/>
+          <stop offset="100%" stop-color="#04060f" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="spiritGrad" cx="50%" cy="30%" r="60%">
+          <stop offset="0%" stop-color="#9a50ee" stop-opacity=".18"/>
+          <stop offset="100%" stop-color="#04060f" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="physGrad" cx="50%" cy="70%" r="60%">
+          <stop offset="0%" stop-color="#00d0e8" stop-opacity=".14"/>
+          <stop offset="100%" stop-color="#04060f" stop-opacity="0"/>
+        </radialGradient>
+        <filter id="glow">
+          <feGaussianBlur stdDeviation="3" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <filter id="softGlow">
+          <feGaussianBlur stdDeviation="6" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+ 
+      <!-- background glow zones -->
+      <ellipse cx="260" cy="170" rx="200" ry="140" fill="url(#spiritGrad)"/>
+      <ellipse cx="260" cy="350" rx="200" ry="140" fill="url(#physGrad)"/>
+ 
+      <!-- outer sacred geometry rings -->
+      <circle cx="260" cy="260" r="230" fill="none" stroke="#c9a84c" stroke-width=".4" stroke-opacity=".18" stroke-dasharray="3 8"/>
+      <circle cx="260" cy="260" r="210" fill="none" stroke="#c9a84c" stroke-width=".3" stroke-opacity=".12"/>
+ 
+      <!-- hexagram lines -->
+      <g opacity=".12" stroke="#c9a84c" stroke-width=".6">
+        <line x1="260" y1="50"  x2="260" y2="470"/>
+        <line x1="60"  y1="162" x2="460" y2="358"/>
+        <line x1="60"  y1="358" x2="460" y2="162"/>
+        <line x1="50"  y1="260" x2="470" y2="260"/>
+        <line x1="162" y1="60"  x2="358" y2="460"/>
+        <line x1="358" y1="60"  x2="162" y2="460"/>
+      </g>
+ 
+      <!-- SPIRITUAL band -->
+      <rect x="30" y="30" width="460" height="180" rx="14" fill="rgba(106,48,170,.07)" stroke="rgba(154,80,238,.3)" stroke-width=".8"/>
+      <!-- PHYSICAL band -->
+      <rect x="30" y="310" width="460" height="180" rx="14" fill="rgba(0,208,232,.06)" stroke="rgba(0,208,232,.25)" stroke-width=".8"/>
+ 
+      <!-- band labels -->
+      <text x="50" y="54" font-family="Rajdhani,sans-serif" font-size="9" fill="#9a50ee" opacity=".8" letter-spacing="3">POZIOM NIEMIERZALNY (DUCHOWY)</text>
+      <text x="50" y="502" font-family="Rajdhani,sans-serif" font-size="9" fill="#00d0e8" opacity=".8" letter-spacing="3">POZIOM MIERZALNY (FIZYCZNY)</text>
+ 
+      <!-- SPIRITUAL nodes -->
+      <!-- 6D Siła Wyższa -->
+      <circle cx="130" cy="115" r="42" fill="rgba(240,208,128,.07)" stroke="#f0d080" stroke-width="1.2" filter="url(#glow)"/>
+      <text x="130" y="100" text-anchor="middle" font-family="Cinzel Decorative,serif" font-size="13" fill="#f0d080" font-weight="700">6D</text>
+      <text x="130" y="116" text-anchor="middle" font-family="Rajdhani,sans-serif" font-size="8" fill="#f0d080" opacity=".9" letter-spacing="1">SIŁA WYŻSZA</text>
+      <text x="130" y="128" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="9" fill="#c9a84c" font-style="italic">Bóg / Logos</text>
+      <text x="130" y="140" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="8" fill="#c9a84c" opacity=".6" font-style="italic">Emanacja Boga</text>
+ 
+      <!-- 5D Wolna Wola -->
+      <circle cx="390" cy="115" r="42" fill="rgba(176,112,255,.08)" stroke="#b070ff" stroke-width="1.2" filter="url(#glow)"/>
+      <text x="390" y="100" text-anchor="middle" font-family="Cinzel Decorative,serif" font-size="13" fill="#c080ff" font-weight="700">5D</text>
+      <text x="390" y="116" text-anchor="middle" font-family="Rajdhani,sans-serif" font-size="8" fill="#c080ff" opacity=".9" letter-spacing="1">WOLNA WOLA</text>
+      <text x="390" y="128" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="9" fill="#9a50ee" font-style="italic">Świadomość</text>
+      <text x="390" y="140" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="8" fill="#9a50ee" opacity=".6" font-style="italic">Pole subtelne</text>
+ 
+      <!-- PHYSICAL nodes -->
+      <!-- 3D Siła Jądrowa -->
+      <circle cx="130" cy="405" r="42" fill="rgba(255,120,48,.07)" stroke="#f07830" stroke-width="1.2" filter="url(#glow)"/>
+      <text x="130" y="390" text-anchor="middle" font-family="Cinzel Decorative,serif" font-size="13" fill="#f07830" font-weight="700">3D</text>
+      <text x="130" y="406" text-anchor="middle" font-family="Rajdhani,sans-serif" font-size="7" fill="#f07830" opacity=".9" letter-spacing="1">SIŁA JĄDROWA</text>
+      <text x="130" y="418" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="9" fill="#ff9040" font-style="italic">Gluony</text>
+      <text x="130" y="430" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="8" fill="#ff9040" opacity=".6" font-style="italic">Energia QCD</text>
+ 
+      <!-- 4D Siła EM -->
+      <circle cx="390" cy="405" r="42" fill="rgba(0,208,232,.07)" stroke="#00d0e8" stroke-width="1.2" filter="url(#glow)"/>
+      <text x="390" y="390" text-anchor="middle" font-family="Cinzel Decorative,serif" font-size="13" fill="#00d0e8" font-weight="700">4D</text>
+      <text x="390" y="406" text-anchor="middle" font-family="Rajdhani,sans-serif" font-size="7" fill="#00d0e8" opacity=".9" letter-spacing="1">ELEKTROMAG.</text>
+      <text x="390" y="418" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="9" fill="#60e8f8" font-style="italic">Fotony</text>
+      <text x="390" y="430" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="8" fill="#60e8f8" opacity=".6" font-style="italic">Emocje / Pola</text>
+ 
+      <!-- connecting lines – spiritual to center -->
+      <line x1="168" y1="137" x2="220" y2="220" stroke="#f0d080" stroke-width=".8" stroke-opacity=".35" stroke-dasharray="4 5"/>
+      <line x1="352" y1="137" x2="300" y2="220" stroke="#b070ff" stroke-width=".8" stroke-opacity=".35" stroke-dasharray="4 5"/>
+      <!-- physical to center -->
+      <line x1="168" y1="383" x2="220" y2="300" stroke="#f07830" stroke-width=".8" stroke-opacity=".35" stroke-dasharray="4 5"/>
+      <line x1="352" y1="383" x2="300" y2="300" stroke="#00d0e8" stroke-width=".8" stroke-opacity=".35" stroke-dasharray="4 5"/>
+      <!-- cross connections -->
+      <line x1="172" y1="115" x2="348" y2="115" stroke="#c9a84c" stroke-width=".4" stroke-opacity=".15" stroke-dasharray="2 6"/>
+      <line x1="172" y1="405" x2="348" y2="405" stroke="#c9a84c" stroke-width=".4" stroke-opacity=".15" stroke-dasharray="2 6"/>
+ 
+      <!-- CENTER CORE -->
+      <circle cx="260" cy="260" r="62" fill="url(#coreGrad)" filter="url(#softGlow)"/>
+      <circle cx="260" cy="260" r="52" fill="none" stroke="#c9a84c" stroke-width="1.5" stroke-opacity=".5"/>
+      <circle cx="260" cy="260" r="38" fill="none" stroke="#c9a84c" stroke-width=".6" stroke-opacity=".3" stroke-dasharray="5 4"/>
+      <circle cx="260" cy="260" r="22" fill="rgba(201,168,76,.15)" stroke="#c9a84c" stroke-width=".8" stroke-opacity=".6"/>
+ 
+      <text x="260" y="251" text-anchor="middle" font-family="Rajdhani,sans-serif" font-size="8" fill="#f0d080" opacity=".8" letter-spacing="2">KOLAPS</text>
+      <text x="260" y="263" text-anchor="middle" font-family="Cinzel,serif" font-size="11" fill="#f0d080" font-weight="600">KWANTOWY</text>
+      <text x="260" y="275" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="9" fill="#c9a84c" font-style="italic" opacity=".8">Ψ → |x⟩</text>
+ 
+      <!-- collapse type arcs around center -->
+      <!-- type I top-left -->
+      <path d="M 210 205 A 70 70 0 0 1 260 193" fill="none" stroke="#f07830" stroke-width="2" stroke-opacity=".6" stroke-linecap="round"/>
+      <text x="186" y="188" font-family="Rajdhani,sans-serif" font-size="8" fill="#f07830" letter-spacing="1">I · SPONTAN.</text>
+      <!-- type II top-right -->
+      <path d="M 260 193 A 70 70 0 0 1 310 205" fill="none" stroke="#b070ff" stroke-width="2" stroke-opacity=".6" stroke-linecap="round"/>
+      <text x="295" y="188" font-family="Rajdhani,sans-serif" font-size="8" fill="#b070ff" letter-spacing="1">II · ŚWIAD.</text>
+      <!-- type III bottom-right -->
+      <path d="M 310 315 A 70 70 0 0 1 260 327" fill="none" stroke="#00d0e8" stroke-width="2" stroke-opacity=".6" stroke-linecap="round"/>
+      <text x="292" y="342" font-family="Rajdhani,sans-serif" font-size="8" fill="#00d0e8" letter-spacing="1">III · POMIAR</text>
+      <!-- type IV bottom-left -->
+      <path d="M 260 327 A 70 70 0 0 1 210 315" fill="none" stroke="#f0d080" stroke-width="2" stroke-opacity=".6" stroke-linecap="round"/>
+      <text x="170" y="342" font-family="Rajdhani,sans-serif" font-size="8" fill="#f0d080" letter-spacing="1">IV · MODEL.</text>
+ 
+      <!-- VERTICAL FLOW ARROW -->
+      <line x1="260" y1="157" x2="260" y2="198" stroke="#c9a84c" stroke-width="1.2" stroke-opacity=".4" marker-end="url(#arrowDown)"/>
+      <line x1="260" y1="322" x2="260" y2="363" stroke="#c9a84c" stroke-width="1.2" stroke-opacity=".4" marker-end="url(#arrowDown)"/>
+      <defs>
+        <marker id="arrowDown" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+          <path d="M0,0 L6,3 L0,6 Z" fill="#c9a84c" opacity=".6"/>
+        </marker>
+      </defs>
+ 
+      <!-- center annotations left/right -->
+      <text x="30" y="258" font-family="Rajdhani,sans-serif" font-size="8" fill="#9a50ee" opacity=".6" letter-spacing="1">NIEMIERZALNY</text>
+      <text x="30" y="270" font-family="Rajdhani,sans-serif" font-size="8" fill="#9a50ee" opacity=".6" letter-spacing="1">↕</text>
+      <text x="30" y="282" font-family="Rajdhani,sans-serif" font-size="8" fill="#00d0e8" opacity=".6" letter-spacing="1">MIERZALNY</text>
+ 
+      <!-- mandala ring glyphs -->
+      <g opacity=".07" stroke="#c9a84c" stroke-width="1" fill="none">
+        <circle cx="260" cy="260" r="190"/>
+        <circle cx="260" cy="70" r="30"/>
+        <circle cx="260" cy="450" r="30"/>
+        <circle cx="70" cy="260" r="30"/>
+        <circle cx="450" cy="260" r="30"/>
+      </g>
+    </svg>
+  </div>
+ 
+  <!-- FORCES -->
+  <section class="forces-section reveal">
+    <div class="sec-label">Przyczyny Sprawcze</div>
+    <div class="sec-title">Cztery Siły Elementarne</div>
+    <div class="forces-row">
+ 
+      <div class="force-tile" style="--ft-color:#f07830;--ft-glow:rgba(240,120,48,.4)">
+        <span class="ft-icon">⚛️</span>
+        <div class="ft-name">Jądrowa Silna</div>
+        <div class="ft-row"><div class="ft-tag">Przyczyna Celowa</div><div class="ft-val">Gluony<br><span style="font-size:11px;font-style:italic;color:var(--dim)">cząstki wymiany koloru</span></div></div>
+        <div class="ft-row"><div class="ft-tag">Przyczyna Materialna</div><div class="ft-val">Energia QCD<br><span style="font-size:11px;font-style:italic;color:var(--dim)">chromodynamika kwantowa</span></div></div>
+        <div class="ft-collapse">I · Kolaps Spontaniczny<br><span style="opacity:.6;font-size:9px">indeterministyczny · niepewny</span></div>
+      </div>
+ 
+      <div class="force-tile" style="--ft-color:#00d0e8;--ft-glow:rgba(0,208,232,.35)">
+        <span class="ft-icon">⚡</span>
+        <div class="ft-name">Elektromag.</div>
+        <div class="ft-row"><div class="ft-tag">Przyczyna Celowa</div><div class="ft-val">Fotony<br><span style="font-size:11px;font-style:italic;color:var(--dim)">kwanty pola EM</span></div></div>
+        <div class="ft-row"><div class="ft-tag">Przyczyna Materialna</div><div class="ft-val">Emocje / Pola<br><span style="font-size:11px;font-style:italic;color:var(--dim)">pole morficzne</span></div></div>
+        <div class="ft-collapse" style="color:var(--cyan)">II · Kolaps Świadomy<br><span style="opacity:.6;font-size:9px">efekt obserwatora</span></div>
+      </div>
+ 
+      <div class="force-tile" style="--ft-color:#b070ff;--ft-glow:rgba(176,112,255,.35)">
+        <span class="ft-icon">🧠</span>
+        <div class="ft-name">Wolna Wola</div>
+        <div class="ft-row"><div class="ft-tag">Przyczyna Celowa</div><div class="ft-val">Świadomość<br><span style="font-size:11px;font-style:italic;color:var(--dim)">kwant uwagi / intencja</span></div></div>
+        <div class="ft-row"><div class="ft-tag">Przyczyna Materialna</div><div class="ft-val">Pole subtelne<br><span style="font-size:11px;font-style:italic;color:var(--dim)">subtelna materia</span></div></div>
+        <div class="ft-collapse" style="color:#b070ff">III · Pomiar Świadomy<br><span style="opacity:.6;font-size:9px">Quantum Zeno · intencja</span></div>
+      </div>
+ 
+      <div class="force-tile" style="--ft-color:#f0d080;--ft-glow:rgba(240,208,128,.3)">
+        <span class="ft-icon">✨</span>
+        <div class="ft-name">Siła Wyższa</div>
+        <div class="ft-row"><div class="ft-tag">Przyczyna Celowa</div><div class="ft-val">Bóg / Logos<br><span style="font-size:11px;font-style:italic;color:var(--dim)">Słowo · Wola · Opatrzność</span></div></div>
+        <div class="ft-row"><div class="ft-tag">Przyczyna Materialna</div><div class="ft-val">Emanacja Boga<br><span style="font-size:11px;font-style:italic;color:var(--dim)">subst. Absolutu</span></div></div>
+        <div class="ft-collapse" style="color:var(--gold)">IV · Modelowanie Real.<br><span style="opacity:.6;font-size:9px">kreacja przez Wolę Bożą</span></div>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- COLLAPSE FLOW -->
+  <section class="collapse-section reveal">
+    <div class="sec-label">Mechanizmy Kwantowe</div>
+    <div class="sec-title">Cztery Typy Kolapsów Funkcji Falowej</div>
+    <div class="collapse-flow">
+ 
+      <div class="cf-box" style="--cf-color:#f07830;--cf-glow:rgba(240,120,48,1)">
+        <div class="cf-num">I</div>
+        <div class="cf-type">Spontaniczny</div>
+        <div class="cf-name">Indeterministyczny</div>
+        <div class="cf-desc">Bez obserwatora · losowy rozkład Borna · Siła Jądrowa · Gluony</div>
+      </div>
+      <div class="cf-arrow">→</div>
+ 
+      <div class="cf-box" style="--cf-color:#00d0e8;--cf-glow:rgba(0,208,232,1)">
+        <div class="cf-num">II</div>
+        <div class="cf-type">Świadomy</div>
+        <div class="cf-name">Efekt Obserwatora</div>
+        <div class="cf-desc">Von Neumann · EM + Wola · Fotony + Świadomość · zależy od intencji</div>
+      </div>
+      <div class="cf-arrow">→</div>
+ 
+      <div class="cf-box" style="--cf-color:#b070ff;--cf-glow:rgba(176,112,255,1)">
+        <div class="cf-num">III</div>
+        <div class="cf-type">Pomiar Świadomy</div>
+        <div class="cf-name">Quantum Zeno</div>
+        <div class="cf-desc">Stabilizacja przez obserwację · Wolna Wola · kwant-świadomość · blokada ewolucji</div>
+      </div>
+      <div class="cf-arrow">→</div>
+ 
+      <div class="cf-box" style="--cf-color:#f0d080;--cf-glow:rgba(240,208,128,1)">
+        <div class="cf-num">IV</div>
+        <div class="cf-type">Modelowanie</div>
+        <div class="cf-name">Kreacja Rzeczywistości</div>
+        <div class="cf-desc">Absolut · Logos · Emanacja · transcendentna realizacja formy w materii</div>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- LEVELS BRIDGE -->
+  <section class="levels-section reveal">
+    <div class="sec-label">Ontologia EzoFizyki</div>
+    <div class="sec-title">Interakcja Dwóch Poziomów Rzeczywistości</div>
+    <div class="levels-bridge">
+      <div class="level-col-block level-spiritual">
+        <div class="lev-head sp">🌌 Poziom Niemierzalny (Duchowy)</div>
+        <div class="lev-item"><span class="lev-dot sp"></span><div class="lev-text"><strong>Siła Wyższa</strong> — Absolut / Bóg<div class="lev-dim">6D · Emanacja</div></div></div>
+        <div class="lev-item"><span class="lev-dot sp"></span><div class="lev-text"><strong>Wolna Wola</strong> — kwantowa siła wyboru<div class="lev-dim">5D · Pole świadomości</div></div></div>
+        <div class="lev-item"><span class="lev-dot sp"></span><div class="lev-text"><strong>Świadomość globalna</strong> — Noetyca kwantowa<div class="lev-dim">5D–6D · intencja zbiorowa</div></div></div>
+        <div class="lev-item"><span class="lev-dot sp"></span><div class="lev-text"><strong>Modlitwa · Medytacja · Łaska</strong><div class="lev-dim">Mechanizmy wejściowe</div></div></div>
+      </div>
+ 
+      <div class="bridge-center">
+        <div class="bridge-arrows">↑</div>
+        <div class="bridge-portal">🔮</div>
+        <div class="bridge-lbl">Kolaps<br>Kwantowy</div>
+        <div style="width:1px;height:20px;background:linear-gradient(var(--violet2),var(--cyan));opacity:.4;margin:4px 0"></div>
+        <div class="bridge-lbl">Interakcja<br>Poziomów</div>
+        <div class="bridge-portal" style="background:radial-gradient(circle,rgba(0,208,232,.5) 0%,rgba(0,208,232,.1) 50%,transparent 70%);border-color:var(--cyan)">⚛️</div>
+        <div class="bridge-arrows">↓</div>
+      </div>
+ 
+      <div class="level-col-block level-physical">
+        <div class="lev-head ph">🔬 Poziom Mierzalny (Fizyczny)</div>
+        <div class="lev-item"><span class="lev-dot ph"></span><div class="lev-text"><strong>Siła Jądrowa Silna</strong> — gluony, QCD<div class="lev-dim">3D · Energia chromatyczna</div></div></div>
+        <div class="lev-item"><span class="lev-dot ph"></span><div class="lev-text"><strong>Siła Elektromag.</strong> — fotony, pola<div class="lev-dim">3D–4D · Emocje jako fale EM</div></div></div>
+        <div class="lev-item"><span class="lev-dot ph"></span><div class="lev-text"><strong>Splątanie kwantowe</strong> — non-locality<div class="lev-dim">3D–4D · EPR, Bell</div></div></div>
+        <div class="lev-item"><span class="lev-dot ph"></span><div class="lev-text"><strong>Efekt obserwatora</strong> — Wheeler<div class="lev-dim">Pomiar zmienia wynik</div></div></div>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- DIMENSIONS -->
+  <section class="dims-section reveal">
+    <div class="sec-label">Geometria Rzeczywistości</div>
+    <div class="sec-title">Wymiary 3 · 4 · 5 · 6</div>
+    <div class="dims-grid">
+      <div class="dim-tile" style="--dc:#f07830">
+        <div class="dim-num">3</div><div class="dim-d">wymiar</div>
+        <div class="dim-name">Przestrzeń Fizyczna</div>
+        <ul class="dim-items">
+          <li>Siła Jądrowa</li><li>Fotony · Gluony</li>
+          <li>Materia i energia</li><li>Cząstki elementarne</li>
+        </ul>
+        <div class="dim-collapse">I · Kolaps Spontaniczny</div>
+      </div>
+      <div class="dim-tile" style="--dc:#50c880">
+        <div class="dim-num">4</div><div class="dim-d">wymiar</div>
+        <div class="dim-name">Czasoprzestrzeń</div>
+        <ul class="dim-items">
+          <li>Siła EM</li><li>Strzałka czasu</li>
+          <li>Pole morficzne</li><li>Entropia</li>
+        </ul>
+        <div class="dim-collapse" style="color:#50c880">II · Kolaps Świadomy</div>
+      </div>
+      <div class="dim-tile" style="--dc:#b070ff">
+        <div class="dim-num">5</div><div class="dim-d">wymiar</div>
+        <div class="dim-name">Mentalne / Astralne</div>
+        <ul class="dim-items">
+          <li>Wolna Wola</li><li>Intencja · Myśl</li>
+          <li>Pole świadomości</li><li>Emocje subtelne</li>
+        </ul>
+        <div class="dim-collapse" style="color:#b070ff">III · Pomiar Świadomy</div>
+      </div>
+      <div class="dim-tile" style="--dc:#f0d080">
+        <div class="dim-num">6</div><div class="dim-d">wymiar</div>
+        <div class="dim-name">Przyczynowy / Boski</div>
+        <ul class="dim-items">
+          <li>Siła Wyższa</li><li>Logos · Bóg</li>
+          <li>Emanacja Absolutu</li><li>Matryca wszechświata</li>
+        </ul>
+        <div class="dim-collapse" style="color:#f0d080">IV · Modelowanie Real.</div>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- SYNTHESIS TABLE -->
+  <section class="synth-section reveal">
+    <div class="sec-label">Pełna Synteza</div>
+    <div class="sec-title">Mapa EzoFizyki — Powiązania Przyczyn</div>
+    <div class="synth-wrap">
+      <table class="synth-table">
+        <thead>
+          <tr>
+            <th>Siła Sprawcza</th>
+            <th>Nośnik · Celowa</th>
+            <th>Substrat · Materialna</th>
+            <th>Typ Kolapsu</th>
+            <th>Wymiar</th>
+            <th>Poziom</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="chip2" style="color:#f07830;border-color:rgba(240,120,48,.4)">⚛️ Jądrowa Silna</span></td>
+            <td style="font-style:italic">Gluony</td>
+            <td style="font-style:italic;color:var(--dim)">Energia QCD</td>
+            <td><span class="chip2" style="color:#f07830;border-color:rgba(240,120,48,.3);font-size:10px">I · Spontaniczny</span></td>
+            <td><span style="color:#f07830;font-family:'Cinzel Decorative',serif">3D</span></td>
+            <td><span class="chip2" style="color:var(--cyan);border-color:rgba(0,208,232,.3);font-size:10px">Mierzalny</span></td>
+          </tr>
+          <tr>
+            <td><span class="chip2" style="color:#00d0e8;border-color:rgba(0,208,232,.4)">⚡ Elektromag.</span></td>
+            <td style="font-style:italic">Fotony</td>
+            <td style="font-style:italic;color:var(--dim)">Emocje / Pola</td>
+            <td><span class="chip2" style="color:#00d0e8;border-color:rgba(0,208,232,.3);font-size:10px">II · Świadomy</span></td>
+            <td><span style="color:#50c880;font-family:'Cinzel Decorative',serif">4D</span></td>
+            <td><span class="chip2" style="color:var(--cyan);border-color:rgba(0,208,232,.3);font-size:10px">Mierzalny</span></td>
+          </tr>
+          <tr>
+            <td><span class="chip2" style="color:#b070ff;border-color:rgba(176,112,255,.4)">🧠 Wolna Wola</span></td>
+            <td style="font-style:italic">Świadomość</td>
+            <td style="font-style:italic;color:var(--dim)">Pole subtelne</td>
+            <td><span class="chip2" style="color:#b070ff;border-color:rgba(176,112,255,.3);font-size:10px">III · Pomiar świad.</span></td>
+            <td><span style="color:#b070ff;font-family:'Cinzel Decorative',serif">5D</span></td>
+            <td><span class="chip2" style="color:var(--violet3);border-color:rgba(192,128,255,.3);font-size:10px">Niemierzalny</span></td>
+          </tr>
+          <tr>
+            <td><span class="chip2" style="color:#f0d080;border-color:rgba(240,208,128,.4)">✨ Siła Wyższa</span></td>
+            <td style="font-style:italic">Bóg / Logos</td>
+            <td style="font-style:italic;color:var(--dim)">Emanacja Boga</td>
+            <td><span class="chip2" style="color:#f0d080;border-color:rgba(240,208,128,.3);font-size:10px">IV · Modelowanie</span></td>
+            <td><span style="color:#f0d080;font-family:'Cinzel Decorative',serif">6D</span></td>
+            <td><span class="chip2" style="color:var(--violet3);border-color:rgba(192,128,255,.3);font-size:10px">Niemierzalny</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+ 
+  <!-- FOOTER -->
+  <footer class="footer reveal">
+    <p class="footer-quote">
+      „Świadomość nie jest produktem materii.<br>
+      To materia jest produktem Świadomości.<br>
+      Obserwator nie odkrywa rzeczywistości — <em>on ją tworzy.</em>"
+    </p>
+    <div class="divider"></div>
+    <div class="footer-sig">EzoFizyka · Duchowość Kwantowa XXI wieku</div>
+  </footer>
+ 
+</div><!-- #page -->
+ 
+<script>
+// ── CANVAS STARFIELD ──
+const cv = document.getElementById('bg');
+const cx = cv.getContext('2d');
+let W,H,pts=[];
+ 
+function resize(){
+  W=cv.width=window.innerWidth;
+  H=cv.height=window.innerHeight;
+  pts=Array.from({length:280},()=>({
+    x:Math.random()*W,y:Math.random()*H,
+    r:.3+Math.random()*1.2,
+    a:.1+Math.random()*.7,
+    s:.0002+Math.random()*.0004,
+    p:Math.random()*Math.PI*2
+  }));
+}
+window.addEventListener('resize',resize);
+resize();
+ 
+let t=0;
+function frame(){
+  cx.clearRect(0,0,W,H);
+  // gradient bg
+  const g=cx.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,'#04060f');
+  g.addColorStop(.5,'#070b1a');
+  g.addColorStop(1,'#04060f');
+  cx.fillStyle=g;cx.fillRect(0,0,W,H);
+  // nebula blobs
+  [[W*.2,H*.3,160,260,140],[W*.75,H*.6,200,210,320],[W*.5,H*.8,140,240,180]].forEach(([x,y,rx,ry,h])=>{
+    const ng=cx.createRadialGradient(x,y,0,x,y,Math.max(rx,ry));
+    ng.addColorStop(0,`hsla(${h},60%,40%,.06)`);
+    ng.addColorStop(1,'transparent');
+    cx.save();cx.scale(rx/ry,1);cx.beginPath();
+    cx.arc(x*(ry/rx),y,ry,0,Math.PI*2);
+    cx.fillStyle=ng;cx.fill();cx.restore();
+  });
+  pts.forEach(p=>{
+    const a=p.a*(.5+.5*Math.sin(t*p.s*500+p.p));
+    cx.beginPath();cx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    cx.fillStyle=`rgba(200,210,255,${a})`;cx.fill();
+  });
+  t++;requestAnimationFrame(frame);
+}
+frame();
+ 
+// ── SCROLL REVEAL ──
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')});
+},{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+ 
+// ── MANDALA SPIN GENTLY ──
+const mSvg=document.getElementById('mandala-svg');
+let angle=0;
+function spinMandala(){
+  angle+=.008;
+  // only rotate the outer decorative rings via CSS transform on specific elements
+  // We'll use a subtle breathing effect instead
+  const scale=1+.008*Math.sin(angle);
+  mSvg.style.transform=`scale(${scale})`;
+  requestAnimationFrame(spinMandala);
+}
+spinMandala();
+</script>
+</body>
+</html>
+ 
